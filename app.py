@@ -66,4 +66,6 @@ if st.button("Ask AI", type="primary"):
         except Exception as exc:
             st.error(f"Unable to answer your question: {exc}")
 
-st.sidebar.caption("Local RAG pipeline: ChromaDB + Sentence Transformers + Ollama")
+st.sidebar.caption(
+    "Cloud RAG pipeline: ChromaDB + Sentence Transformers + OpenAI"
+)

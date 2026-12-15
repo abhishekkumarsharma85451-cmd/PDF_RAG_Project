@@ -1,7 +1,9 @@
 import uuid
+import os
+
 import chromadb
 
-CHROMA_PATH = "chroma_db"
+CHROMA_PATH = os.getenv("CHROMA_PATH", "chroma_db")
 COLLECTION_NAME = "pdf_documents"
 
 def _get_collection():
