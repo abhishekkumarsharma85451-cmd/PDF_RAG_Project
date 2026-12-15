@@ -1,7 +1,7 @@
 # PDF RAG Chatbot
 
 A PDF question-answering application using Streamlit, Sentence Transformers,
-ChromaDB and OpenAI.
+ChromaDB and Ollama.
 
 ## 1. Create and activate a virtual environment
 
@@ -24,15 +24,17 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-## 3. Configure OpenAI
+## 3. Install and start Ollama
 
-Set your API key in the environment:
+Install Ollama from https://ollama.com/download, then download the model:
 
-```powershell
-$env:OPENAI_API_KEY = "your-api-key"
+```bash
+ollama pull llama3.2:1b
 ```
 
-The default model is `gpt-4o-mini`. Override it with `OPENAI_MODEL` if needed.
+Keep the Ollama service running while using the app. The app connects to
+`http://127.0.0.1:11434` by default. Set `OLLAMA_HOST` to use another server,
+and set `OLLAMA_MODEL` to use another model.
 
 ## 4. Run Streamlit
 
@@ -55,6 +57,6 @@ Upload a text-based PDF, click **Process PDF**, then ask a question.
 
 ## Deploy to Render
 
-The repository includes a Render Blueprint. Create a Blueprint from this GitHub
-repository, set `OPENAI_API_KEY`, and deploy. The service stores its ChromaDB
-index on a persistent disk.
+The repository includes a Render Blueprint with a private Ollama service and a
+public Streamlit service. The Blueprint downloads `llama3.2:1b` and stores the
+Ollama model cache and ChromaDB index on persistent disks.

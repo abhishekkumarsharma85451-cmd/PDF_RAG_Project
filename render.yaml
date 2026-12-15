@@ -1,4 +1,21 @@
 services:
+  - type: pserv
+    name: ollama
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./ollama.Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/tags
+    envVars:
+      - key: OLLAMA_HOST
+        value: 0.0.0.0:11434
+      - key: OLLAMA_MODEL
+        value: llama3.2:1b
+    disk:
+      name: ollama-models
+      mountPath: /root/.ollama
+      sizeGB: 5
+
   - type: web
     name: pdf-rag
     runtime: python
@@ -7,10 +24,10 @@ services:
     startCommand: streamlit run app.py --server.address=0.0.0.0 --server.port=$PORT --server.headless=true
     healthCheckPath: /_stcore/health
     envVars:
-      - key: OPENAI_API_KEY
-        sync: false
-      - key: OPENAI_MODEL
-        value: gpt-4o-mini
+      - key: OLLAMA_HOST
+        value: http://ollama:11434
+      - key: OLLAMA_MODEL
+        value: llama3.2:1b
       - key: CHROMA_PATH
         value: /var/data/chroma_db
     disk:

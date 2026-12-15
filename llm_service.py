@@ -1,8 +1,9 @@
 import os
 
-from openai import OpenAI
+from ollama import Client
 
-MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+MODEL = os.getenv("OLLAMA_MODEL", "llama3.2:1b")
+OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434")
 
 SYSTEM_INSTRUCTIONS = """
 You are a helpful assistant that answers questions about an uploaded PDF.
@@ -26,14 +27,12 @@ USER QUESTION:
 Answer clearly and concisely using the document context. Mention when the
 document does not provide enough information.
 """
-    api_key = os.getenv("OPENAI_API_KEY")
-    if not api_key:
-        raise RuntimeError("OPENAI_API_KEY is not configured.")
-
-    client = OpenAI(api_key=api_key)
-    response = client.responses.create(
+    client = Client(host=OLLAMA_HOST)
+    response = client.chat(
         model=MODEL,
-        instructions=SYSTEM_INSTRUCTIONS,
-        input=prompt,
+        messages=[
+            {"role": "system", "content": SYSTEM_INSTRUCTIONS},
+            {"role": "user", "content": prompt},
+        ],
     )
-    return response.output_text
+    return response.message.content
